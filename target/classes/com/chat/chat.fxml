@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.chat.client.ChatController" stylesheets="@style.css">
+    <left>
+        <VBox styleClass="sidebar" prefWidth="200" spacing="10">
+            <Text text="Active Users" styleClass="sidebar-header"/>
+            <Button text="🌐 Global Chat" onAction="#handleGlobalChat"
+                    styleClass="secondary-button" maxWidth="Infinity"/>
+            <Separator/>
+            <Text text="Private Chats" style="-fx-fill: #6c7086; -fx-font-size: 12px;"/>
+            <ListView fx:id="userList" VBox.vgrow="ALWAYS"/>
+            <Separator/>
+            <Button text="🚪 Logout" onAction="#handleLogout"
+                    styleClass="secondary-button" maxWidth="Infinity" style="-fx-text-fill: #f38ba8; -fx-border-color: #f38ba8;"/>
+        </VBox>
+    </left>
+    <center>
+        <VBox spacing="10" styleClass="chat-area">
+            <HBox alignment="CENTER_LEFT" styleClass="chat-header">
+                <Text fx:id="chatWithText" text="🌐 Global Chat" styleClass="header-text"/>
+            </HBox>
+            <ScrollPane fx:id="scrollPane" VBox.vgrow="ALWAYS" fitToWidth="true">
+                <VBox fx:id="messageContainer" spacing="8" styleClass="message-container"/>
+            </ScrollPane>
+            <HBox spacing="10" styleClass="input-area">
+                <TextField fx:id="messageField" HBox.hgrow="ALWAYS"
+                           promptText="Type a message..." onAction="#handleSend"/>
+                <Button text="Send" onAction="#handleSend" styleClass="primary-button"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

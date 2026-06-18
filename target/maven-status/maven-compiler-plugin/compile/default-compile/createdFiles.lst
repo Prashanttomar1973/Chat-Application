@@ -1,0 +1,10 @@
+com\chat\client\App.class
+com\chat\client\ChatClient.class
+com\chat\server\ClientHandler.class
+com\chat\model\Message$Type.class
+com\chat\model\Message.class
+com\chat\server\ClientHandler$1.class
+com\chat\client\LoginController.class
+com\chat\db\DatabaseManager.class
+com\chat\client\ChatController.class
+com\chat\server\ChatServer.class
